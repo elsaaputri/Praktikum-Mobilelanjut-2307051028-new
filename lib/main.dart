@@ -1,28 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/basic_widget.dart';
+import 'package:myapp/screens/login_screen.dart';
+import 'package:myapp/screens/signup_screen.dart';
+void main() => runApp(const JustduitApp());
 
-void main() {
-  runApp(const MyApp());
-}
+class JustduitApp extends StatelessWidget {
+  const JustduitApp({super.key});
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
-
-  @override
-
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Praktikum Mobile Lanjut',
+      debugShowCheckedModeBanner: false,
+      title: 'Justduit',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        scaffoldBackgroundColor: const Color(0xFFF3F6F8),
         useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF1E88FF),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          isDense: true,
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(28),
+            borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(28),
+            borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(28),
+            borderSide: const BorderSide(color: Color(0xFF1E88FF)),
+          ),
+        ),
       ),
-      home: const BasicWidget(), // konsisten dengan class di basic_widget.dart
+      initialRoute: LoginScreen.route,
+      routes: {
+        '/': (_) => const LoginScreen(),
+        LoginScreen.route: (_) => const LoginScreen(),
+        SignupScreen.route: (_) => const SignupScreen(),
+      },
     );
   }
 }
