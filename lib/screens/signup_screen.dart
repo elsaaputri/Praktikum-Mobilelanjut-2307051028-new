@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'login_screen.dart';
+import 'package:myapp/screens/login_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   static const route = '/signup';
