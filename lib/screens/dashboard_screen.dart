@@ -8,7 +8,7 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100], // Latar belakang abu-abu muda
+      backgroundColor: Colors.grey[100],
       appBar: AppBar(
         title: const Text('Dashboard'),
         backgroundColor: Colors.white,
@@ -16,14 +16,16 @@ class DashboardScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0), // Jarak dari tepi layar
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Teks Sapaan
             Text(
               'Selamat Datang,',
-              style: TextStyle(fontSize: 18, color: Colors.grey[600]),
+              style: TextStyle(
+                fontSize: 18,
+                color: Colors.grey[600],
+              ),
             ),
             const Text(
               'Elsa Putri Indriana',
@@ -33,14 +35,12 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-
-            // Kartu Informasi Utama
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20.0),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(16.8),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.grey.withOpacity(0.15),
@@ -53,7 +53,6 @@ class DashboardScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Row: ikon + teks saldo
                   Row(
                     children: [
                       Icon(
@@ -79,8 +78,6 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  // Tombol aksi
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -99,21 +96,21 @@ class DashboardScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             const SizedBox(height: 32),
-
-            // 🔹 Tambahan Kreatif (Menu Cepat)
             const Text(
               'Menu Cepat',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildMenu(Icons.send, "Transfer"),
-                _buildMenu(Icons.history, "Riwayat"),
-                _buildMenu(Icons.settings, "Pengaturan"),
+                _buildMenu(Icons.send, 'Transfer'),
+                _buildMenu(Icons.history, 'Riwayat'),
+                _buildMenu(Icons.settings, 'Pengaturan'),
               ],
             ),
           ],
@@ -122,20 +119,26 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  // Widget helper buat menu
   static Widget _buildMenu(IconData icon, String label) {
     return Column(
       children: [
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Color(0xFF1E88FF).withOpacity(0.1),
+            color: const Color(0xFF1E88FF).withOpacity(0.1),
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, color: const Color(0xFF1E88FF), size: 32),
+          child: Icon(
+            icon,
+            color: const Color(0xFF1E88FF),
+            size: 32,
+          ),
         ),
         const SizedBox(height: 8),
-        Text(label, style: const TextStyle(fontSize: 14)),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 14),
+        ),
       ],
     );
   }
